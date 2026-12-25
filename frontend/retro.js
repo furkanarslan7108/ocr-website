@@ -121,8 +121,30 @@
       head: "The Recycle Bin is empty.", text: "Files deleted from the Library are gone for good. Sorry, 1998 was a harsh time.",
       buttons: [["OK", null]],
     },
+    santa: {
+      title: "SANTA.EXE", look: "p-dialog", art: "\u{1F385}",
+      head: "Ho ho ho! You caught me!", text: "I'm running late: the naughty list is 4,000 pages of unsearchable scans. Could you help an old man out?",
+      buttons: [["Help Santa", scrollToUpload], ["I'm on that list", "coal"]],
+    },
+    coal: {
+      title: "Naughty List - Notepad", look: "p-dark", art: "",
+      head: "1 match found.", text: "Reason: skipped the text layer. Your gift this year: COAL.BMP (640x480, 256 shades of black).",
+      buttons: [["Fair enough", null]],
+    },
+    wishlist: {
+      title: "Letter to Santa - Outlook Express", look: "p-dialog", art: "\u{1F384}",
+      head: "Your message to santa@north.pole could not be delivered.",
+      text: "The recipient's mailbox is full (2 MB). Please attach your wish list as a searchable PDF and try again.",
+      buttons: [["Make one", scrollToUpload], ["Cancel Christmas", null]],
+    },
+    elf: {
+      title: "ElfBowl 98 Shareware", look: "p-loud", art: "\u{1F381}",
+      head: "FREE XMAS SCREENSAVER!!!", text: "Now with 40% more snow! Your computer is already full of it.",
+      buttons: [["OPEN NOW", "claim"], ["Wait until morning", null]],
+    },
   };
   const AMBIENT = ["winner", "ram", "virus", "singles", "aol", "toolbar", "y2k"];
+  const AMBIENT_XMAS = ["santa", "wishlist", "elf"]; // only while the decorations are up (xmas.js)
 
   // ---------- pop-up windows
 
@@ -271,7 +293,8 @@
       || el.dropzone.classList.contains("over")
       || openCount() >= MAX_AMBIENT;
     if (!blocked() && !busy) {
-      const choices = AMBIENT.filter((k) => k !== lastAmbient && !openCount(k));
+      const festive = document.documentElement.classList.contains("xmas");
+      const choices = [...AMBIENT, ...(festive ? AMBIENT_XMAS : [])].filter((k) => k !== lastAmbient && !openCount(k));
       lastAmbient = choices[Math.floor(Math.random() * choices.length)];
       showPopup(lastAmbient);
     }
