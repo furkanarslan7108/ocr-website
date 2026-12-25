@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="xmas">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,10 @@
   <meta name="description" content="Turn scans, photos and documents into searchable, bookmarked PDFs.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="xmas.css">
   <script src="app.js" defer></script>
   <script src="retro.js" defer></script>
+  <script src="xmas.js" defer></script>
 </head>
 <body>
   <div class="desktop">
@@ -81,10 +83,11 @@
       </div>
 
       <div class="ticker" aria-hidden="true">
-        <span>*** WELCOME TO OCR DESK *** THE #1 PLACE ON THE INFORMATION SUPERHIGHWAY TO MAKE YOUR SCANS SEARCHABLE *** NOW Y2K COMPLIANT *** SIGN OUR GUESTBOOK *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 AT 800x600 ***</span>
+        <span><span class="xmas-only">*** HO HO HO! MERRY CHRISTMAS FROM ALL OF US AT OCR DESK (ALL ONE OF US) *** SANTA CHECKS HIS LIST TWICE, WE CHECK IT WITH TWO OCR ENGINES </span>*** WELCOME TO OCR DESK *** THE #1 PLACE ON THE INFORMATION SUPERHIGHWAY TO MAKE YOUR SCANS SEARCHABLE *** NOW Y2K COMPLIANT *** SIGN OUR GUESTBOOK *** BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 AT 800x600 ***</span>
       </div>
 
       <main class="window-body">
+        <div class="lights xmas-only" aria-hidden="true"></div>
         <!-- ============================================================ Convert -->
         <section class="view wrap" id="view-convert" aria-labelledby="convert-title">
           <header class="page-head">
@@ -240,6 +243,7 @@
               <span class="badge88 b-ns">Netscape<b>NOW!</b></span>
               <span class="badge88 b-y2k">Y2K<b>COMPLIANT</b></span>
               <span class="badge88 b-html">HTML<b>3.2</b></span>
+              <span class="badge88 b-xmas xmas-only">Santa<b>APPROVED</b></span>
             </p>
             <p class="muted small">&copy; 1998 OCR Desk. Best viewed at 800&times;600 in 256 colors.</p>
           </footer>
@@ -262,6 +266,15 @@
         <span class="big-num">1,000,000<sup>th</sup></span>
         <span>visitor!</span>
         <span class="ad-btn blink-btn">CLAIM YOUR PRIZE</span>
+      </a>
+
+      <a class="ad ad-xmas xmas-only" href="#" data-retro="ad" data-ad="wishlist">
+        <span class="ad-tag">ADVERTISEMENT</span>
+        <span class="tree" aria-hidden="true"></span>
+        <strong>XMAS '98</strong>
+        <span class="sleeps" id="xmas-sleeps">COMING SOON</span>
+        <span>Is your wish list <b>searchable</b>?</span>
+        <span class="ad-btn">E-MAIL SANTA</span>
       </a>
 
       <a class="ad ad-monkey" href="#" data-retro="ad" data-ad="monkey">
@@ -305,6 +318,7 @@
         <li><button type="button" role="menuitem" data-retro="top"><span class="sm-ico" aria-hidden="true">&#x1F4C4;</span> <span><u>C</u>onvert files</span></button></li>
         <li><button type="button" role="menuitem" data-retro="library"><span class="sm-ico" aria-hidden="true">&#x1F4C1;</span> <span><u>D</u>ocuments</span></button></li>
         <li><button type="button" role="menuitem" data-retro="popups" id="popup-toggle"><span class="sm-ico" aria-hidden="true">&#x1F6AB;</span> <span>Pop-up <u>B</u>locker</span></button></li>
+        <li><button type="button" role="menuitemcheckbox" aria-checked="true" data-retro="xmas" id="xmas-toggle"><span class="sm-ico" aria-hidden="true">&#x1F384;</span> <span>Christmas <u>M</u>ode</span></button></li>
         <li class="sm-sep" role="separator"></li>
         <li><button type="button" role="menuitem" data-retro="shutdown"><span class="sm-ico" aria-hidden="true">&#x1F50C;</span> <span>Sh<u>u</u>t Down...</span></button></li>
       </ul>

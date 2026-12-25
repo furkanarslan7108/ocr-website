@@ -1,0 +1,92 @@
+/* OCR Desk, Christmas 1998 edition. Everything hangs off html.xmas, so the Start menu can switch it off (xmas.js).
+   The sprites in xmas/ are pixel art: only ever scale them by whole numbers. */
+
+html:not(.xmas) .xmas-only { display: none !important; }
+
+/* ---------- snow: falls over the desktop and the ads, but behind the browser window */
+
+.snow {
+  position: fixed; left: 0; top: 0;
+  z-index: 30;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.xmas .main-window { position: relative; z-index: 31; }
+
+/* Tiled background on the page itself, as was the law in 1998. */
+.xmas .window-body {
+  background: #fff url("xmas/wallpaper.svg") 0 0 / 160px 160px;
+  animation: wallpaper-snow 16s steps(80) infinite;
+}
+@keyframes wallpaper-snow { to { background-position: 0 160px; } }
+
+/* Snow lying on the browser window and the Upload Wizard. */
+.xmas .main-window::before, .xmas .card::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: -8px;
+  height: 14px;
+  background: url("xmas/snowcap.svg") repeat-x 0 0 / 96px 14px;
+  pointer-events: none;
+}
+.xmas .card { position: relative; }
+.xmas .main-window::before { clip-path: inset(0 0 4px); }
+
+/* ---------- fairy lights */
+
+.lights { height: 24px; background: url("xmas/lights.svg") repeat-x 50% 0 / 128px 24px; }
+.xmas .page-head { padding-top: 8px; }
+
+/* ---------- Santa hats */
+
+.xmas :is(.wordart, .win-logo, .cd, .typo, .big-num, .popup)::after,
+.xmas .desk-icon::before {
+  content: "";
+  position: absolute;
+  width: 16px; height: 12px;
+  background: url("xmas/hat.svg") no-repeat 0 0 / 100% 100%;
+  pointer-events: none;
+}
+.xmas :is(.win-logo, .big-num, .desk-icon) { position: relative; }
+.xmas .wordart { margin-top: 14px; }
+.xmas .wordart::after { width: 48px; height: 36px; left: 4px; top: -25px; transform: rotate(-10deg); }
+.xmas .win-logo::after { left: 0; top: -9px; }
+.xmas .cd { position: relative; margin-top: 12px; }
+.xmas .cd::after { width: 32px; height: 24px; left: 19px; top: -18px; }
+.xmas .typo::after { left: 8px; top: -9px; }
+.xmas .big-num::after { width: 32px; height: 24px; left: -9px; top: -16px; transform: rotate(-14deg); }
+.xmas .desk-icon::before { width: 32px; height: 24px; left: calc(50% - 16px); top: -12px; z-index: 1; }
+.xmas .desk-icons { gap: 18px 4px; padding-top: 10px; }
+.xmas .popup::after { width: 48px; height: 36px; left: -8px; top: -25px; transform: rotate(-14deg); }
+
+/* ---------- Santa, flying past every now and then */
+
+.santa {
+  position: fixed; left: 0; top: 60px;
+  z-index: 35;
+  display: flex; align-items: flex-end;
+  cursor: pointer;
+  animation: santa-fly 15s linear both;
+}
+.santa i { display: block; width: 54px; height: 48px; margin-left: 4px; background: url("xmas/deer.svg") 0 0 / 100% 100%; animation: santa-bob 0.8s steps(2) infinite; }
+.santa i:nth-child(3) { animation-delay: -0.4s; }
+.santa .sleigh { width: 84px; height: 60px; margin-left: 0; background-image: url("xmas/sleigh.svg"); }
+.santa .rudolph { background-image: url("xmas/rudolph.svg"); }
+/* The reins, from Santa's hand to Rudolph's collar. */
+.santa::before { content: ""; position: absolute; left: 60px; right: 18px; bottom: 22px; z-index: -1; height: 2px; background: #000; }
+@keyframes santa-fly { from { transform: translateX(-270px); } to { transform: translateX(100vw); } }
+@keyframes santa-bob { 50% { transform: translateY(-3px); } }
+
+/* ---------- countdown banner and 88x31 badge */
+
+.ad-xmas { background: linear-gradient(#000040, #003a7a); color: #fff; border: 3px ridge #e00000; }
+.ad-xmas:visited { color: #fff; }
+.ad-xmas .tree { width: 75px; height: 90px; background: url("xmas/tree.svg") 0 0 / 100% 100%; }
+.ad-xmas strong { color: #ffd800; text-shadow: 2px 2px #900000; }
+.ad-xmas .sleeps { padding: 3px 6px; background: #000; color: #ff3030; box-shadow: var(--sunken); font: 700 15px/1.1 var(--mono); }
+
+.b-xmas { background: repeating-linear-gradient(45deg, #c00000 0 6px, #007000 6px 12px); color: #fff; text-shadow: 1px 1px #000, -1px -1px #000; }
+
+#xmas-toggle[aria-checked="true"] span:last-child::after { content: "  \2713"; }
+
+/* The greeting makes the ticker longer; keep its reading speed. */
+.xmas .ticker span { animation-duration: 54s; }
